@@ -1,3 +1,4 @@
+--[[ Temporary Disabled
 local data = {}
 
 local request = request or http_request or (syn and syn.request) or (fluxus and fluxus.request) or (getgenv and getgenv().request) or (http and http.request)
@@ -215,3 +216,4 @@ while not data["‎CCLLM64‎"] do
   task.wait()
 end
 ---
+]]
