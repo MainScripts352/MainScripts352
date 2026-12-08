@@ -32,129 +32,243 @@ local function ShowKeyGui()
  local ScreenGui = Instance.new("ScreenGui")
  ScreenGui.Name = "Key System"
  ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ ScreenGui.ResetOnSpawn = false
  ScreenGui.Parent = game:GetService("CoreGui")
  CollectionService:AddTag(ScreenGui, "main")
 
  local MainFrame = Instance.new("Frame")
  MainFrame.Name = "MainFrame"
- MainFrame.Size = UDim2.new(0, 340, 0, 175)
- MainFrame.Position = UDim2.new(0.5, -170, 0.5, -100) 
- MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+ MainFrame.Size = UDim2.new(0, 360, 0, 200)
+ MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+ MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+ MainFrame.BackgroundColor3 = Color3.fromRGB(18, 19, 24)
+ MainFrame.BackgroundTransparency = 1
  MainFrame.BorderSizePixel = 0
  MainFrame.Active = true
  MainFrame.Draggable = true
  MainFrame.Parent = ScreenGui
 
+ local UIScale = Instance.new("UIScale")
+ UIScale.Scale = 0.85
+ UIScale.Parent = MainFrame
+
  local UICorner_Main = Instance.new("UICorner")
- UICorner_Main.CornerRadius = UDim.new(0, 8)
+ UICorner_Main.CornerRadius = UDim.new(0, 12)
  UICorner_Main.Parent = MainFrame
 
+ local UIGradient_Main = Instance.new("UIGradient")
+ UIGradient_Main.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(28, 30, 39)), ColorSequenceKeypoint.new(1, Color3.fromRGB(15, 16, 21)) })
+ UIGradient_Main.Rotation = 135
+ UIGradient_Main.Parent = MainFrame
+
  local UIStroke_Main = Instance.new("UIStroke")
- UIStroke_Main.Color = Color3.fromRGB(50, 50, 50)
+ UIStroke_Main.Color = Color3.fromRGB(65, 70, 88)
  UIStroke_Main.Thickness = 1.5
+ UIStroke_Main.Transparency = 1
  UIStroke_Main.Parent = MainFrame
+
+ local AccentBar = Instance.new("Frame")
+ AccentBar.Size = UDim2.new(0.4, 0, 0, 3)
+ AccentBar.Position = UDim2.new(0.5, 0, 0, 0)
+ AccentBar.AnchorPoint = Vector2.new(0.5, 0)
+ AccentBar.BackgroundColor3 = Color3.fromRGB(66, 135, 245)
+ AccentBar.BorderSizePixel = 0
+ AccentBar.Parent = MainFrame
+
+ local AccentCorner = Instance.new("UICorner")
+ AccentCorner.CornerRadius = UDim.new(1, 0)
+ AccentCorner.Parent = AccentBar
 
  local TitleText = Instance.new("TextLabel")
  TitleText.Name = "TitleText"
- TitleText.Size = UDim2.new(1, 0, 0, 40)
+ TitleText.Size = UDim2.new(1, -24, 0, 28)
+ TitleText.Position = UDim2.new(0, 12, 0, 12)
  TitleText.BackgroundTransparency = 1
- TitleText.Position = UDim2.new(0, 0, 0, 2.5)
  TitleText.Font = Enum.Font.GothamBold
  TitleText.Text = "KEY SYSTEM"
- TitleText.TextColor3 = Color3.fromRGB(255, 255, 255)
- TitleText.TextSize = 20
+ TitleText.TextColor3 = Color3.fromRGB(245, 247, 255)
+ TitleText.TextSize = 19
  TitleText.Parent = MainFrame
+
+ local SubTitleText = Instance.new("TextLabel")
+ SubTitleText.Name = "SubTitleText"
+ SubTitleText.Size = UDim2.new(1, -24, 0, 16)
+ SubTitleText.Position = UDim2.new(0, 12, 0, 38)
+ SubTitleText.BackgroundTransparency = 1
+ SubTitleText.Font = Enum.Font.Gotham
+ SubTitleText.Text = "Enter your access key to continue"
+ SubTitleText.TextColor3 = Color3.fromRGB(145, 152, 172)
+ SubTitleText.TextSize = 12
+ SubTitleText.Parent = MainFrame
 
  local InputBox = Instance.new("TextBox")
  InputBox.Name = "InputBox"
- InputBox.Size = UDim2.new(0, 280, 0, 36)
- InputBox.Position = UDim2.new(0.5, -140, 0, 45)
- InputBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+ InputBox.Size = UDim2.new(1, -48, 0, 38)
+ InputBox.Position = UDim2.new(0.5, 0, 0, 64)
+ InputBox.AnchorPoint = Vector2.new(0.5, 0)
+ InputBox.BackgroundColor3 = Color3.fromRGB(28, 30, 38)
  InputBox.BorderSizePixel = 0
  InputBox.Font = Enum.Font.Gotham
- InputBox.PlaceholderText = "Enter your key here..."
+ InputBox.PlaceholderText = "Paste your key here..."
+ InputBox.PlaceholderColor3 = Color3.fromRGB(110, 116, 135)
  InputBox.Text = ""
  InputBox.TextColor3 = Color3.fromRGB(255, 255, 255)
  InputBox.TextSize = 14
- InputBox.ClearTextOnFocus = true
+ InputBox.ClearTextOnFocus = false
  InputBox.Parent = MainFrame
 
  local UICorner_Input = Instance.new("UICorner")
- UICorner_Input.CornerRadius = UDim.new(0, 6)
+ UICorner_Input.CornerRadius = UDim.new(0, 8)
  UICorner_Input.Parent = InputBox
+
+ local UIStroke_Input = Instance.new("UIStroke")
+ UIStroke_Input.Color = Color3.fromRGB(55, 59, 75)
+ UIStroke_Input.Thickness = 1.2
+ UIStroke_Input.Parent = InputBox
+
+ local UIPadding_Input = Instance.new("UIPadding")
+ UIPadding_Input.PaddingLeft = UDim.new(0, 10)
+ UIPadding_Input.PaddingRight = UDim.new(0, 10)
+ UIPadding_Input.Parent = InputBox
 
  local SubmitBtn = Instance.new("TextButton")
  SubmitBtn.Name = "SubmitBtn"
- SubmitBtn.Size = UDim2.new(0, 135, 0, 34)
- SubmitBtn.Position = UDim2.new(0, 30, 0, 95)
- SubmitBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 215) 
+ SubmitBtn.Size = UDim2.new(0.46, -14, 0, 36)
+ SubmitBtn.Position = UDim2.new(0, 24, 0, 114)
+ SubmitBtn.BackgroundColor3 = Color3.fromRGB(52, 120, 246)
+ SubmitBtn.AutoButtonColor = false
  SubmitBtn.Font = Enum.Font.GothamBold
  SubmitBtn.Text = "SUBMIT"
  SubmitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
- SubmitBtn.TextSize = 14
+ SubmitBtn.TextSize = 13
  SubmitBtn.Parent = MainFrame
 
  local UICorner_Submit = Instance.new("UICorner")
- UICorner_Submit.CornerRadius = UDim.new(0, 6)
+ UICorner_Submit.CornerRadius = UDim.new(0, 8)
  UICorner_Submit.Parent = SubmitBtn
 
  local GetKeyBtn = Instance.new("TextButton")
  GetKeyBtn.Name = "GetKeyBtn"
- GetKeyBtn.Size = UDim2.new(0, 135, 0, 34)
- GetKeyBtn.Position = UDim2.new(0, 175, 0, 95)
- GetKeyBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+ GetKeyBtn.Size = UDim2.new(0.46, -14, 0, 36)
+ GetKeyBtn.Position = UDim2.new(1, -24, 0, 114)
+ GetKeyBtn.AnchorPoint = Vector2.new(1, 0)
+ GetKeyBtn.BackgroundColor3 = Color3.fromRGB(44, 47, 58)
+ GetKeyBtn.AutoButtonColor = false
  GetKeyBtn.Font = Enum.Font.GothamBold
  GetKeyBtn.Text = "GET KEY"
- GetKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
- GetKeyBtn.TextSize = 14
+ GetKeyBtn.TextColor3 = Color3.fromRGB(235, 238, 248)
+ GetKeyBtn.TextSize = 13
  GetKeyBtn.Parent = MainFrame
 
  local UICorner_GetKey = Instance.new("UICorner")
- UICorner_GetKey.CornerRadius = UDim.new(0, 6)
+ UICorner_GetKey.CornerRadius = UDim.new(0, 8)
  UICorner_GetKey.Parent = GetKeyBtn
 
  local FooterText = Instance.new("TextBox")
  FooterText.Name = "FooterText"
- FooterText.Size = UDim2.new(1, -20, 0, 30)
- FooterText.Position = UDim2.new(0, 10, 0, 135)
+ FooterText.Size = UDim2.new(1, -24, 0, 30)
+ FooterText.Position = UDim2.new(0, 12, 0, 160)
  FooterText.BackgroundTransparency = 1
  FooterText.Font = Enum.Font.Gotham
- FooterText.Text = "Wants a key free?\nhttps://www.roblox.com/game-pass/1529641694/Access-Card"
- FooterText.TextColor3 = Color3.fromRGB(150, 150, 150)
+ FooterText.Text = "Want a key-free pass?\nhttps://www.roblox.com/game-pass/1529641694/Access-Card"
+ FooterText.TextColor3 = Color3.fromRGB(130, 136, 155)
  FooterText.TextSize = 11
  FooterText.MultiLine = true
  FooterText.ClearTextOnFocus = false
+ FooterText.TextEditable = false
  FooterText.Parent = MainFrame
 
- local keypasstext = FooterText.Text
- FooterText:GetPropertyChangedSignal("Text"):Connect(function()
- FooterText.Text = keypasstext
+ -- Animation helpers
+ local function tweenObj(obj, duration, props, style, dir)
+  local info = TweenInfo.new(duration, style or Enum.EasingStyle.Quad, dir or Enum.EasingDirection.Out)
+  local tween = game:GetService("TweenService"):Create(obj, info, props)
+  tween:Play()
+  return tween
+ end
+
+ local function shakeFrame()
+  local origin = MainFrame.Position
+  for _, offset in ipairs({ -8, 8, -6, 6, -3, 3, 0 }) do
+   tweenObj(MainFrame, 0.04, { Position = UDim2.new(origin.X.Scale, origin.X.Offset + offset, origin.Y.Scale, origin.Y.Offset) })
+   task.wait(0.04)
+  end
+ end
+
+ local function setupButtonAnimations(btn, baseColor, hoverColor, pressColor)
+  btn.MouseEnter:Connect(function()
+   tweenObj(btn, 0.15, { BackgroundColor3 = hoverColor })
+  end)
+  btn.MouseLeave:Connect(function()
+   tweenObj(btn, 0.15, { BackgroundColor3 = baseColor })
+  end)
+  btn.MouseButton1Down:Connect(function()
+   tweenObj(btn, 0.08, { BackgroundColor3 = pressColor })
+  end)
+  btn.MouseButton1Up:Connect(function()
+   tweenObj(btn, 0.12, { BackgroundColor3 = hoverColor })
+  end)
+ end
+
+ setupButtonAnimations(SubmitBtn, Color3.fromRGB(52, 120, 246), Color3.fromRGB(72, 138, 255), Color3.fromRGB(38, 95, 205))
+ setupButtonAnimations(GetKeyBtn, Color3.fromRGB(44, 47, 58), Color3.fromRGB(58, 62, 76), Color3.fromRGB(34, 36, 45))
+
+ -- InputBox focus glow
+ InputBox.Focused:Connect(function()
+  tweenObj(UIStroke_Input, 0.18, { Color = Color3.fromRGB(66, 135, 245), Thickness = 1.8 })
+ end)
+ InputBox.FocusLost:Connect(function()
+  tweenObj(UIStroke_Input, 0.18, { Color = Color3.fromRGB(55, 59, 75), Thickness = 1.2 })
  end)
 
+ -- Entrance animation
+ tweenObj(MainFrame, 0.35, { BackgroundTransparency = 0 })
+ tweenObj(UIStroke_Main, 0.35, { Transparency = 0 })
+ tweenObj(UIScale, 0.4, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+ local isChecking = false
  SubmitBtn.MouseButton1Click:Connect(function()
- local request = request or (syn and syn.request) or http_request or (http and http.request)
- local response = nil
- if not InputBox.Text:find("[^%w_]") then
-    response = request({ Url = data["domain"].."check/"..InputBox.Text, Method = "GET" })
-    if response.Body == "200: Success" and response.StatusCode == 200 then
-       if writefile then
-          writefile("Ghosthub/.key", InputBox.Text)
-       end
-       data["‎CCLLM64‎"] = true
-       ScreenGui:Destroy()
-       return
-    end
- end
- local text = InputBox.Text
- InputBox.Text = response and response.Body or "403: Invalid Key"
- InputBox.TextColor3 = Color3.fromRGB(255, 80, 80)
- wait(1)
- InputBox.Text = text
- InputBox.TextColor3 = Color3.fromRGB(255, 255, 255);  
+  if isChecking then
+   return
+  end
+  isChecking = true
+  SubmitBtn.Text = "CHECKING..."
+  local request = request or (syn and syn.request) or http_request or (http and http.request)
+  local response = nil
+  if not InputBox.Text:find("[^%w_]") then
+     response = request({ Url = data["domain"].."check/"..InputBox.Text, Method = "GET" })
+     if response.Body == "200: Success" and response.StatusCode == 200 then
+        if writefile then
+           writefile("Ghosthub/.key", InputBox.Text)
+        end
+        SubmitBtn.Text = "VERIFIED!"
+        tweenObj(SubmitBtn, 0.2, { BackgroundColor3 = Color3.fromRGB(40, 175, 95) })
+        tweenObj(UIStroke_Input, 0.2, { Color = Color3.fromRGB(40, 175, 95) })
+        task.wait(0.35)
+        tweenObj(UIScale, 0.25, { Scale = 0.85 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+        tweenObj(UIStroke_Main, 0.25, { Transparency = 1 })
+        local closeTween = tweenObj(MainFrame, 0.25, { BackgroundTransparency = 1 })
+        closeTween.Completed:Wait()
+        data["‎CCLLM64‎"] = true
+        ScreenGui:Destroy()
+        return
+     end
+  end
+  local prevText = InputBox.Text
+  InputBox.Text = response and response.Body or "403: Invalid Key"
+  InputBox.TextColor3 = Color3.fromRGB(255, 90, 90)
+  tweenObj(UIStroke_Input, 0.15, { Color = Color3.fromRGB(255, 80, 80) })
+  shakeFrame()
+  task.wait(0.9)
+  InputBox.Text = prevText
+  InputBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+  tweenObj(UIStroke_Input, 0.2, { Color = Color3.fromRGB(55, 59, 75) })
+  SubmitBtn.Text = "SUBMIT"
+  isChecking = false
  end)
+
  GetKeyBtn.MouseButton1Click:Connect(function()
  GetKeyBtn.Text = "Link Copied!"
- GetKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 160, 80)
+ tweenObj(GetKeyBtn, 0.2, { BackgroundColor3 = Color3.fromRGB(40, 160, 80) })
  if setclipboard then
     setclipboard(data["key_link"])
  end
@@ -162,7 +276,7 @@ local function ShowKeyGui()
  InputBox.ClearTextOnFocus = false
  task.wait(1.5)
  GetKeyBtn.Text = "GET KEY"
- GetKeyBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+ tweenObj(GetKeyBtn, 0.2, { BackgroundColor3 = Color3.fromRGB(44, 47, 58) })
  end)
  return ScreenGui
 end
