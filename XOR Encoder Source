@@ -1,3 +1,8 @@
+---Admin Detector in Server
+loadstring(game:HttpGet('https://raw.githubusercontent.com/MainScripts352/MainScripts352/main/Admin'))()
+---
+
+
 --[[ Pro Script Encoder
 local EncodedScript = xorEncode(Script_Here) --use this to encode script
 local DecodeScript = xorDecode(EncodedScript) --use this to Decode the encoded script
