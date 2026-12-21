@@ -234,7 +234,7 @@ local function ShowKeyGui()
   SubmitBtn.Text = "CHECKING..."
   local request = request or (syn and syn.request) or http_request or (http and http.request)
   local response = nil
-  if not InputBox.Text:find("[^%w_]") then
+  if InputBox.Text:find("KEY_") and not InputBox.Text:find("[^%w_]") then
      response = request({ Url = data["domain"].."check/"..InputBox.Text, Method = "GET" })
      if response.Body == "200: Success" and response.StatusCode == 200 then
         if writefile then
@@ -255,7 +255,6 @@ local function ShowKeyGui()
   end
   local prevText = InputBox.Text
   InputBox.Text = response and response.Body or "403: Invalid Key"
-  InputBox.TextColor3 = Color3.fromRGB(255, 90, 90)
   tweenObj(UIStroke_Input, 0.15, { Color = Color3.fromRGB(255, 80, 80) })
   shakeFrame()
   task.wait(0.9)
