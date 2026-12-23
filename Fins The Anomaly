@@ -1,3 +1,20 @@
+local delfile = deletefile or delfile
+if delfile and isfile then
+   if isfile("FindTheAnomalyUnknown.txt") then
+      deletefile("FindTheAnomalyUnknown.txt")
+   end
+   if isfile("FindTheAnomalyLearn.json") then
+      deletefile("FindTheAnomalyLearn.json")
+   end
+   if isfile("FindTheAnomalyHub.json") then
+      deletefile("FindTheAnomalyHub.json")
+   end
+   if isfile("FindTheAnomalyBaseline.json") then
+      deletefile("FindTheAnomalyBaseline.json")
+   end
+end
+
+
 local CHANGELOG = {
     {"2026-12-21", "Hotfix: detection was quietly breaking. Two new measurements had no rule behind them, which crashed the learned checks every second, so easy tells like the floating book, fast pen and odd sounds stopped scoring. Fixed. Also: Weightless Read (floating book) is now certain, joint checks no longer depend on the order passengers are checked in, rounding can't make a normal passenger look unique, and the odd-one-out scan can't mark something normal passengers also carry as certain."},
     {"2026-12-21", "New: a universal odd-one-out census - every structural detail a passenger has (parts, attributes, tags) is compared across the wagon; a detail only one passenger has feeds the learned weights, and it is decisive only when the game has shown it on real anomalies and never on a normal. Fixed Wrong Year: it flagged any year hat, but the hat carries both year textures - only Year 2028 is the anomaly (2027 is also a normal New Year hat). New certain tells from the modules, each written only by anomaly code: SipForever, CupFlip / Flipped, ReflectAnim / ReflectLook / ReflectFace, NoReflection, NeckC0, PageGhost (plus WritesName / NoShrink / Fast / NoInk from before). New persistent detected / lucky / miss pool (judge batches on it), measured kills always name their rule, and the Jumpscare check reports the anomaly's score at the moment of the shot (namedAtShot) plus why a wagon ended without a shot ([no shot]). New certain checks: a joint pushed out of its normal place (Neck Out and similar) and twisted legs or hips, both confirmed over two readings. The hub now keeps every clue from the moment a passenger appears (early tells were being thrown away), learns only from the passenger it actually shot, and watches for The Twitcher's jerks and Copycat's head tilt."},
