@@ -1,5 +1,5 @@
-local delfile = deletefile or delfile
-if delfile and isfile then
+local deletefile = deletefile or delfile
+if deletefile and isfile then
    if isfile("FindTheAnomalyUnknown.txt") then
       deletefile("FindTheAnomalyUnknown.txt")
    end
